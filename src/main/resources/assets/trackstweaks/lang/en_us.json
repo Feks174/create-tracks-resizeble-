@@ -9,5 +9,6 @@
   "message.trackstweaks.mode_diameter": "Mode: roadwheel diameter",
   "message.trackstweaks.mode_plug": "Mode: plug (invisible roadwheel)",
   "message.trackstweaks.plug_on": "Roadwheel hidden - invisible belt plug",
-  "message.trackstweaks.plug_off": "Roadwheel visible again"
+  "message.trackstweaks.plug_off": "Roadwheel visible again",
+  "message.trackstweaks.no_mount": "Wheel mount not found here"
 }

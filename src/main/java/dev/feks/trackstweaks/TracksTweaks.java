@@ -5,6 +5,9 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
+import com.mojang.logging.LogUtils;
+import org.slf4j.Logger;
+
 /**
  * Create: Tracks+ Tweaks
  *
@@ -18,6 +21,8 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 public class TracksTweaks {
 
     public static final String MODID = "trackstweaks";
+
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public TracksTweaks(IEventBus modEventBus) {
         TracksTweaksRegistry.ITEMS.register(modEventBus);

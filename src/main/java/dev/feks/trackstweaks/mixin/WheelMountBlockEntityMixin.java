@@ -25,6 +25,9 @@ public abstract class WheelMountBlockEntityMixin implements WheelScaleAccess {
     private static final String TRACKSTWEAKS_SCALE_KEY = "TrackstweaksWheelScale";
 
     @Unique
+    private static boolean TRACKSTWEAKS$LOGGED_ATTACH = false;
+
+    @Unique
     private static final String TRACKSTWEAKS_HIDDEN_KEY = "TrackstweaksWheelHidden";
 
     @Unique
@@ -37,6 +40,10 @@ public abstract class WheelMountBlockEntityMixin implements WheelScaleAccess {
             at = @At("TAIL"), remap = false)
     private void trackstweaks$write(CompoundTag tag, HolderLookup.Provider provider, boolean clientPacket,
                                     CallbackInfo ci) {
+        if (!TRACKSTWEAKS$LOGGED_ATTACH) {
+            TRACKSTWEAKS$LOGGED_ATTACH = true;
+            dev.feks.trackstweaks.TracksTweaks.LOGGER.info("[Trackstweaks] wheel mount BE mixin active");
+        }
         if (Math.abs(trackstweaks$wheelScale - 1.0f) > 1.0E-4f) {
             tag.putFloat(TRACKSTWEAKS_SCALE_KEY, trackstweaks$wheelScale);
         }

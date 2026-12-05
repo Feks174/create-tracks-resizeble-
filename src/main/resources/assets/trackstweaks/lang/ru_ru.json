@@ -9,5 +9,6 @@
   "message.trackstweaks.mode_diameter": "Режим: диаметр катка",
   "message.trackstweaks.mode_plug": "Режим: заглушка (невидимый каток)",
   "message.trackstweaks.plug_on": "Каток скрыт — невидимая заглушка ленты",
-  "message.trackstweaks.plug_off": "Каток снова виден"
+  "message.trackstweaks.plug_off": "Каток снова виден",
+  "message.trackstweaks.no_mount": "Стойка катка здесь не найдена"
 }

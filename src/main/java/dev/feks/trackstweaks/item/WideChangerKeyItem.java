@@ -19,6 +19,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.Property;
 
 import java.util.List;
 
@@ -27,9 +29,9 @@ import java.util.List;
  *
  *  - DIAMETER mode: right-click a wheel mount to cycle the VISUAL diameter of
  *    the installed roadwheel (Shift-right-click cycles backwards).
- *  - PLUG mode: right-click a wheel mount to hide / show the roadwheel. An
- *    invisible roadwheel works as a "plug" - the track belt still renders
- *    around the mount, so it extends the belt across gaps.
+ *  - PLUG mode: right-click a wheel mount to hide / show the roadwheel using
+ *    Tracks+' own built-in hidden-mount system ("tracks_hidden" block state),
+ *    so the belt handling matches the original mod exactly.
  *
  * Visual only: hitboxes and physics stay exactly the same.
  */
@@ -63,26 +65,56 @@ public class WideChangerKeyItem extends Item {
      * Called from {@code WheelMountBlockMixin} at the HEAD of Offroad's
      * {@code WheelMountBlock.useItemOn}, because that block method consumes
      * every click (it swaps the roadwheel) and the item's useOn never runs.
+     *
+     * IMPORTANT: the client side ALWAYS consumes the click (SUCCESS), even if
+     * the block entity cannot be resolved there (e.g. on simulated
+     * contraptions). Otherwise the click falls through to the air-use and the
+     * key switches its mode instead of acting on the mount. Only the server
+     * performs the actual change.
      */
     public static ItemInteractionResult useOnMount(ItemStack stack, Level level, BlockPos pos,
                                                    Player player, InteractionHand hand) {
-        BlockEntity be = level.getBlockEntity(pos);
-        if (!(be instanceof WheelScaleAccess access)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
         if (level.isClientSide()) {
             return ItemInteractionResult.SUCCESS;
         }
         if (!(level instanceof ServerLevel serverLevel)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return ItemInteractionResult.CONSUME;
         }
 
+        BlockEntity be = level.getBlockEntity(pos);
+        TracksTweaks.LOGGER.info("[Trackstweaks] key used on mount at {} (server), be={}",
+                pos, be == null ? "null" : be.getClass().getName());
+
+        if (!(be instanceof WheelScaleAccess access)) {
+            // Never PASS: falling through would either remove the wheel or
+            // trigger the air-use mode switch. Consume and report.
+            player.displayClientMessage(Component.translatable("message.trackstweaks.no_mount"), true);
+            return ItemInteractionResult.CONSUME;
+        }
+
+        BlockState state = level.getBlockState(pos);
+
         if (getMode(stack) == MODE_PLUG) {
-            boolean hidden = !access.trackstweaks$isWheelHidden();
-            access.trackstweaks$setWheelHidden(hidden);
-            player.displayClientMessage(Component.translatable(hidden
-                    ? "message.trackstweaks.plug_on"
-                    : "message.trackstweaks.plug_off"), true);
+            BooleanProperty hiddenProp = findTracksHiddenProperty(state);
+            if (hiddenProp != null) {
+                // Tracks+ built-in hidden mount: invisible roadwheel, original
+                // mod belt behaviour.
+                boolean hidden = !state.getValue(hiddenProp);
+                level.setBlock(pos, state.setValue(hiddenProp, hidden), Block.UPDATE_CLIENTS);
+                player.displayClientMessage(Component.translatable(hidden
+                        ? "message.trackstweaks.plug_on"
+                        : "message.trackstweaks.plug_off"), true);
+                TracksTweaks.LOGGER.info("[Trackstweaks] plug toggle at {} -> hidden={} (tracks_hidden property)", pos, hidden);
+            } else {
+                // Fallback for Tracks+ versions without the property: our own
+                // renderer-side flag.
+                boolean hidden = !access.trackstweaks$isWheelHidden();
+                access.trackstweaks$setWheelHidden(hidden);
+                player.displayClientMessage(Component.translatable(hidden
+                        ? "message.trackstweaks.plug_on"
+                        : "message.trackstweaks.plug_off"), true);
+                TracksTweaks.LOGGER.info("[Trackstweaks] plug toggle at {} -> hidden={} (fallback flag)", pos, hidden);
+            }
         } else {
             int index = nearestIndex(access.trackstweaks$getWheelScale());
             int next = player.isShiftKeyDown()
@@ -91,13 +123,27 @@ public class WideChangerKeyItem extends Item {
             access.trackstweaks$setWheelScale(PRESETS[next]);
             player.displayClientMessage(Component.translatable("message.trackstweaks.diameter",
                     Math.round(PRESETS[next] * 100.0f)), true);
+            TracksTweaks.LOGGER.info("[Trackstweaks] diameter at {} -> {}%", pos, Math.round(PRESETS[next] * 100.0f));
         }
 
         be.setChanged();
-        BlockState state = level.getBlockState(pos);
         serverLevel.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
         player.swing(hand, true);
         return ItemInteractionResult.sidedSuccess(false);
+    }
+
+    /**
+     * Finds Tracks+' "tracks_hidden" BooleanProperty on the wheel mount block
+     * state (Tracks+ looks the property up by name the same way, so this works
+     * across Tracks+ versions).
+     */
+    private static BooleanProperty findTracksHiddenProperty(BlockState state) {
+        for (Property<?> property : state.getProperties()) {
+            if (property instanceof BooleanProperty bool && "tracks_hidden".equals(bool.getName())) {
+                return bool;
+            }
+        }
+        return null;
     }
 
     public static int getMode(ItemStack stack) {

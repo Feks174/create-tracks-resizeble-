@@ -1,5 +1,6 @@
 package dev.feks.trackstweaks.mixin;
 
+import dev.feks.trackstweaks.TracksTweaks;
 import dev.feks.trackstweaks.item.WideChangerKeyItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -7,6 +8,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import dev.ryanhcode.offroad.content.blocks.wheel_mount.WheelMountBlock;
@@ -31,6 +33,10 @@ public abstract class WheelMountBlockMixin {
                                            Player player, InteractionHand hand, BlockHitResult hit,
                                            CallbackInfoReturnable<ItemInteractionResult> cir) {
         if (stack.getItem() instanceof WideChangerKeyItem) {
+            BlockEntity be = level.getBlockEntity(pos);
+            TracksTweaks.LOGGER.info("[Trackstweaks] key click intercepted at {} ({}), be={}",
+                    pos, level.isClientSide() ? "client" : "server",
+                    be == null ? "null" : be.getClass().getName());
             cir.setReturnValue(WideChangerKeyItem.useOnMount(stack, level, pos, player, hand));
         }
     }

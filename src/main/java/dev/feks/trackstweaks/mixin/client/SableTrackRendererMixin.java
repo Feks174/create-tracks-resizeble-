@@ -2,6 +2,7 @@ package dev.feks.trackstweaks.mixin.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import dev.feks.trackstweaks.TracksTweaks;
 import dev.qwxon.tracks.client.TrackRenderTuning;
 import dev.qwxon.tracks.content.blocks.sable_track.SableTrackBlockEntity;
 import dev.qwxon.tracks.content.blocks.sable_track.SableTrackRenderer;
@@ -25,12 +26,16 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
  * the belt travel line (longitudinal offsets), a hairline gap appears at the
  * joints.
  *
- * The belt piece is stretched ONLY along its travel line (the X axis of the
- * render space - longitudinal offsets are added to the x argument), never
- * sideways: the width of the belt stays exactly as the original mod renders
- * it. The stretch wraps the PoseStack and scales around the piece centre, so
- * it is independent of the per-element model axis mapping. Physics and
- * offsets are untouched.
+ * In the renderer space of {@code renderBeltPartial} the X axis IS the belt
+ * travel line (the longitudinal offset is passed as the x argument, the
+ * lateral offset as z - verified against Tracks+ bytecode). So the belt piece
+ * is stretched ONLY along X, never sideways: the belt width stays exactly as
+ * the original mod renders it.
+ *
+ * Gap source: the difference between this segment's longitudinal offset and
+ * its neighbours'. If no track-block neighbours can be resolved (e.g. on
+ * contraptions), the segment's own longitudinal offset is used as a fallback,
+ * since the gap to the un-shifted neighbour equals the offset itself.
  */
 @Mixin(value = SableTrackRenderer.class, remap = false)
 public abstract class SableTrackRendererMixin {
@@ -52,6 +57,9 @@ public abstract class SableTrackRendererMixin {
 
     @Unique
     private static final ThreadLocal<Float> TRACKSTWEAKS$PARTIAL_TICK = new ThreadLocal<>();
+
+    @Unique
+    private static int TRACKSTWEAKS$LOG_COUNT = 0;
 
     @Inject(method = "renderSafe(Ldev/qwxon/tracks/content/blocks/sable_track/SableTrackBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
             at = @At("HEAD"), remap = false)
@@ -90,14 +98,30 @@ public abstract class SableTrackRendererMixin {
             Level level = be.getLevel();
             if (level != null) {
                 BlockPos pos = be.getBlockPos();
+                int trackNeighbours = 0;
                 for (Direction dir : Direction.Plane.HORIZONTAL) {
                     BlockEntity neighbour = level.getBlockEntity(pos.relative(dir));
                     if (neighbour instanceof SableTrackBlockEntity other) {
+                        trackNeighbours++;
                         double dLong = Math.abs(selfLong - other.getLerpedLongitudinalOffset(pt));
                         if (dLong > lengthGap) {
                             lengthGap = dLong;
                         }
                     }
+                }
+                if (trackNeighbours == 0) {
+                    // No track neighbours resolvable: fall back to the segment's
+                    // own longitudinal offset - the gap to the un-shifted
+                    // neighbour equals the offset itself.
+                    lengthGap = Math.abs(selfLong);
+                }
+                if (TRACKSTWEAKS$LOG_COUNT < 12) {
+                    TRACKSTWEAKS$LOG_COUNT++;
+                    double selfLat = be.getLerpedLateralOffset(pt);
+                    TracksTweaks.LOGGER.info(
+                            "[Trackstweaks] stitch: pos={} selfLong={} selfLat={} neighbours={} gap={}",
+                            pos, String.format("%.3f", selfLong), String.format("%.3f", selfLat),
+                            trackNeighbours, String.format("%.3f", lengthGap));
                 }
             }
         }

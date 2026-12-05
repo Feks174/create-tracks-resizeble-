@@ -2,6 +2,9 @@ package dev.feks.trackstweaks;
 
 import java.lang.reflect.Method;
 import net.minecraft.resources.ResourceLocation;
+
+// ResourceLocation(String, String) constructor is private in 1.21.1;
+// ResourceLocation.fromNamespaceAndPath is the public factory.
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,7 +36,7 @@ final class SimTabIntegration {
                 return;
             }
             addExtraItem.setAccessible(true);
-            addExtraItem.invoke(registrate, new ResourceLocation(TracksTweaks.MODID, itemId));
+            addExtraItem.invoke(registrate, ResourceLocation.fromNamespaceAndPath(TracksTweaks.MODID, itemId));
             LOGGER.info("Added {} to the Create Simulated tab (Tracks section)", itemId);
         } catch (Throwable t) {
             LOGGER.warn("Could not add {} to the Create Simulated tab", itemId, t);

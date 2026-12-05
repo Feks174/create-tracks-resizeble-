@@ -5,6 +5,7 @@ import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.qwxon.tracks.content.blocks.sable_track.SableTrackBlockEntity;
 import dev.qwxon.tracks.content.blocks.sable_track.SableTrackRenderer;
 import net.createmod.catnip.render.SpriteShiftEntry;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;

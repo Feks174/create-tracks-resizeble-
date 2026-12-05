@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.feks.trackstweaks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "WheelMountBlockEntityMixin"
+  ],
+  "client": [
+    "client.AdjustableWheelMountRendererMixin",
+    "client.SableTrackRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,52 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "trackstweaks"
+version = "1.0.0"
+displayName = "Create: Tracks+ Tweaks"
+authors = "Feks174"
+description = '''
+Visual tweaks for Create: Tracks+: bridges gaps between track belt pieces on
+shifted segments, and adds a Roadwheel Height Regulator item that changes the
+visual diameter of Offroad roadwheels (physics untouched).
+'''
+
+[[mixins]]
+config = "trackstweaks.mixins.json"
+
+[[dependencies.trackstweaks]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.trackstweaks]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.trackstweaks]]
+modId = "create"
+type = "required"
+versionRange = "[6.0.9,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.trackstweaks]]
+modId = "tracks"
+type = "required"
+versionRange = "[1.0.6,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.trackstweaks]]
+modId = "offroad"
+type = "required"
+versionRange = "[1.3.0,)"
+ordering = "AFTER"
+side = "BOTH"

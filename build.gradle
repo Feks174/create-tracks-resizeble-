@@ -1,0 +1,44 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = project.mod_version
+group = project.mod_group
+
+base {
+    archivesName = project.mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    mavenCentral()
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client { client() }
+        server { server() }
+    }
+
+    mods {
+        "${project.mod_id}" { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    // Create: Tracks+ (addon target)
+    compileOnly files('libs/tracks_plus-1.0.6b7.jar')
+    // Offroad (wheel mounts; extracted from create-aeronautics-bundled)
+    compileOnly files('libs/offroad-neoforge-1.21.1-1.3.3.jar')
+    // Catnip + Flywheel (render utils referenced by mixin handlers)
+    compileOnly files('libs/Catnip-NeoForge-1.21.1-0.8.54.jar')
+    compileOnly files('libs/flywheel-neoforge-1.21.1-1.0.6.jar')
+    // Create (indirect supertypes of offroad/tracks classes)
+    compileOnly files('libs/create-1.21.1-6.0.10.jar')
+}

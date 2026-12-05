@@ -40,7 +40,7 @@ side = "BOTH"
 [[dependencies.trackstweaks]]
 modId = "tracks"
 type = "required"
-versionRange = "[1.0.6,)"
+versionRange = "[1.0.5,)"
 ordering = "AFTER"
 side = "BOTH"
 

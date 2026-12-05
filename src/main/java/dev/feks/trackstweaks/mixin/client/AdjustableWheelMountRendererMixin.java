@@ -32,9 +32,16 @@ public abstract class AdjustableWheelMountRendererMixin {
     private static final ThreadLocal<WheelMountBlockEntity> TRACKSTWEAKS$CURRENT = new ThreadLocal<>();
 
     @Inject(method = "renderSafe(Ldev/ryanhcode/offroad/content/blocks/wheel_mount/WheelMountBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
-            at = @At("HEAD"), remap = false)
+            at = @At("HEAD"), cancellable = true, remap = false)
     private void trackstweaks$capture(WheelMountBlockEntity be, float partialTick, PoseStack ms,
                                       MultiBufferSource buffers, int light, int overlay, CallbackInfo ci) {
+        if (be instanceof WheelScaleAccess access && access.trackstweaks$isWheelHidden()) {
+            // Invisible plug: the roadwheel (and its suspension) is not rendered,
+            // but the mount still exists so the track belt is extended over it.
+            TRACKSTWEAKS$CURRENT.remove();
+            ci.cancel();
+            return;
+        }
         TRACKSTWEAKS$CURRENT.set(be);
     }
 

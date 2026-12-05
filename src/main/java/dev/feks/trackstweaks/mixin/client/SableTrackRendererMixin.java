@@ -2,6 +2,7 @@ package dev.feks.trackstweaks.mixin.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import dev.qwxon.tracks.client.TrackRenderTuning;
 import dev.qwxon.tracks.content.blocks.sable_track.SableTrackBlockEntity;
 import dev.qwxon.tracks.content.blocks.sable_track.SableTrackRenderer;
 import net.createmod.catnip.render.SpriteShiftEntry;
@@ -11,7 +12,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import dev.qwxon.tracks.client.TrackRenderTuning;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,17 +21,16 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 /**
- * Belt stitching: when neighbouring track segments are shifted apart
- * (lateral / longitudinal offsets), the belt pieces visually separate and a
- * hairline gap appears at the joints.
+ * Belt stitching: when neighbouring track segments are shifted apart along
+ * the belt travel line (longitudinal offsets), a hairline gap appears at the
+ * joints.
  *
- * Instead of touching the per-element scale arguments (whose model-space axis
- * differs per belt element), we wrap the PoseStack and scale the whole piece
- * around its centre along the WORLD axes of the segment:
- *  - X: the belt direction (longitudinal offsets are added to the x argument)
- *  - Z: the lateral direction (lateral offsets are added to the z argument)
- * This stretches the piece along the belt travel and across it regardless of
- * the element's internal axis mapping. Physics and offsets are untouched.
+ * The belt piece is stretched ONLY along its travel line (the X axis of the
+ * render space - longitudinal offsets are added to the x argument), never
+ * sideways: the width of the belt stays exactly as the original mod renders
+ * it. The stretch wraps the PoseStack and scales around the piece centre, so
+ * it is independent of the per-element model axis mapping. Physics and
+ * offsets are untouched.
  */
 @Mixin(value = SableTrackRenderer.class, remap = false)
 public abstract class SableTrackRendererMixin {
@@ -83,12 +82,10 @@ public abstract class SableTrackRendererMixin {
         Float partialTick = TRACKSTWEAKS$PARTIAL_TICK.get();
 
         double lengthGap = 0.0;
-        double widthGap = 0.0;
 
         if (be != null && partialTick != null) {
             float pt = partialTick;
             double selfLong = be.getLerpedLongitudinalOffset(pt);
-            double selfLat = be.getLerpedLateralOffset(pt);
 
             Level level = be.getLevel();
             if (level != null) {
@@ -97,12 +94,8 @@ public abstract class SableTrackRendererMixin {
                     BlockEntity neighbour = level.getBlockEntity(pos.relative(dir));
                     if (neighbour instanceof SableTrackBlockEntity other) {
                         double dLong = Math.abs(selfLong - other.getLerpedLongitudinalOffset(pt));
-                        double dLat = Math.abs(selfLat - other.getLerpedLateralOffset(pt));
                         if (dLong > lengthGap) {
                             lengthGap = dLong;
-                        }
-                        if (dLat > widthGap) {
-                            widthGap = dLat;
                         }
                     }
                 }
@@ -110,14 +103,13 @@ public abstract class SableTrackRendererMixin {
         }
 
         lengthGap = TRACKSTWEAKS$clampGap(lengthGap);
-        widthGap = TRACKSTWEAKS$clampGap(widthGap);
 
-        if (lengthGap > 0.0 || widthGap > 0.0) {
+        if (lengthGap > 0.0) {
             ms.pushPose();
-            // Stretch the piece around its centre along the world axes:
-            // X = belt direction, Z = lateral direction.
+            // Stretch ONLY along the belt travel line (ms X axis = longitudinal),
+            // around the piece centre. Width (Z) is never touched.
             ms.translate(x, y, z);
-            ms.scale((float) (1.0 + 2.0 * lengthGap), 1.0f, (float) (1.0 + 2.0 * widthGap));
+            ms.scale((float) (1.0 + 2.0 * lengthGap), 1.0f, 1.0f);
             ms.translate(-x, -y, -z);
             original.call(model, state, ms, buffers, light, x, y + TRACKSTWEAKS$ANTI_ZFIGHT, z,
                     slope, widthScale, element, lengthScale, end, scroll, spriteShift);

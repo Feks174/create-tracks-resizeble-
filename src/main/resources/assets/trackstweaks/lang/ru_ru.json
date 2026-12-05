@@ -1,10 +1,13 @@
 {
   "item.trackstweaks.wide_changer_key": "Wide Changer Key",
-  "tooltip.trackstweaks.wide_changer_key.summary": "Меняет визуальный диаметр катков Offroad. Физика и хитбоксы не затрагиваются.",
-  "tooltip.trackstweaks.wide_changer_key.right_click": "ПКМ по стойке катка:",
-  "tooltip.trackstweaks.wide_changer_key.right_click_desc": "Переключает диаметр катка: 75% -> 100% -> 125%.",
-  "tooltip.trackstweaks.wide_changer_key.shift_click": "Shift + ПКМ:",
-  "tooltip.trackstweaks.wide_changer_key.shift_click_desc": "Переключает диаметр в обратном порядке.",
+  "tooltip.trackstweaks.wide_changer_key.summary": "Ключ для настройки катков Offroad и ленты гусениц. Физика и хитбоксы не затрагиваются.",
+  "tooltip.trackstweaks.wide_changer_key.mode": "ПКМ в воздухе — переключение режима.",
+  "tooltip.trackstweaks.wide_changer_key.diameter": "Режим диаметра — ПКМ по стойке катка переключает диаметр (75% - 100% - 125%), Shift+ПКМ — в обратном порядке.",
+  "tooltip.trackstweaks.wide_changer_key.plug": "Режим заглушки — ПКМ по стойке скрывает каток: он становится невидимой заглушкой, продлевающей ленту гусеницы через разрыв.",
   "tooltip.trackstweaks.wide_changer_key.visual": "Только визуал — колесо масштабируется, чтобы вписаться в гусеницу.",
-  "message.trackstweaks.diameter": "Диаметр катка: %s%%"
+  "message.trackstweaks.diameter": "Диаметр катка: %s%%",
+  "message.trackstweaks.mode_diameter": "Режим: диаметр катка",
+  "message.trackstweaks.mode_plug": "Режим: заглушка (невидимый каток)",
+  "message.trackstweaks.plug_on": "Каток скрыт — невидимая заглушка ленты",
+  "message.trackstweaks.plug_off": "Каток снова виден"
 }

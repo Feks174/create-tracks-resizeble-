@@ -21,6 +21,7 @@ public class TracksTweaks {
 
     public TracksTweaks(IEventBus modEventBus) {
         TracksTweaksRegistry.ITEMS.register(modEventBus);
+        TracksTweaksRegistry.DATA_COMPONENTS.register(modEventBus);
         modEventBus.addListener(TracksTweaks::addCreative);
 
         // Tracks+ loads before us (required AFTER dependency), so its

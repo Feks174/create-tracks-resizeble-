@@ -4,10 +4,12 @@
   "package": "dev.feks.trackstweaks.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "WheelMountBlockEntityMixin"
+    "WheelMountBlockEntityMixin",
+    "WheelMountBlockMixin"
   ],
   "client": [
     "client.AdjustableWheelMountRendererMixin",
+    "client.WheelMountRendererMixin",
     "client.SableTrackRendererMixin"
   ],
   "injectors": {

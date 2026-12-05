@@ -1,10 +1,13 @@
 {
   "item.trackstweaks.wide_changer_key": "Wide Changer Key",
-  "tooltip.trackstweaks.wide_changer_key.summary": "Changes the visual diameter of Offroad roadwheels. Physics and hitboxes are not affected.",
-  "tooltip.trackstweaks.wide_changer_key.right_click": "Right-click a wheel mount:",
-  "tooltip.trackstweaks.wide_changer_key.right_click_desc": "Cycles the wheel diameter: 75% -> 100% -> 125%.",
-  "tooltip.trackstweaks.wide_changer_key.shift_click": "Shift + Right-click:",
-  "tooltip.trackstweaks.wide_changer_key.shift_click_desc": "Cycles the diameter in reverse order.",
+  "tooltip.trackstweaks.wide_changer_key.summary": "Tuning key for Offroad roadwheels and track belts. Physics and hitboxes are not affected.",
+  "tooltip.trackstweaks.wide_changer_key.mode": "Right-click in the air to switch modes.",
+  "tooltip.trackstweaks.wide_changer_key.diameter": "Diameter mode - right-click a wheel mount to cycle the diameter (75% - 100% - 125%), Shift-right-click to cycle backwards.",
+  "tooltip.trackstweaks.wide_changer_key.plug": "Plug mode - right-click a wheel mount to hide the roadwheel: it becomes an invisible plug that keeps the track belt stretched across the gap.",
   "tooltip.trackstweaks.wide_changer_key.visual": "Visual only - the wheel is resized to fit the track belt.",
-  "message.trackstweaks.diameter": "Roadwheel diameter: %s%%"
+  "message.trackstweaks.diameter": "Roadwheel diameter: %s%%",
+  "message.trackstweaks.mode_diameter": "Mode: roadwheel diameter",
+  "message.trackstweaks.mode_plug": "Mode: plug (invisible roadwheel)",
+  "message.trackstweaks.plug_on": "Roadwheel hidden - invisible belt plug",
+  "message.trackstweaks.plug_off": "Roadwheel visible again"
 }

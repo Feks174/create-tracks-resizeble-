@@ -1,29 +1,34 @@
 package dev.feks.trackstweaks.item;
 
 import dev.feks.trackstweaks.WheelScaleAccess;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.List;
+
 /**
- * "Roadwheel Height Regulator" - right click an Offroad wheel mount to cycle
- * the visual diameter of the installed roadwheel. Shift-right click cycles
- * backwards. Visual only: hitboxes and physics stay exactly the same.
+ * "Wide Changer Key" - right click an Offroad wheel mount to cycle the visual
+ * diameter of the installed roadwheel. Shift-right click cycles backwards.
+ * Visual only: hitboxes and physics stay exactly the same.
  */
-public class WheelHeightRegulatorItem extends Item {
+public class WideChangerKeyItem extends Item {
 
     /** Visual diameter presets, from smallest to largest. */
     private static final float[] PRESETS = {0.75f, 1.0f, 1.25f};
 
-    public WheelHeightRegulatorItem(Properties properties) {
+    public WideChangerKeyItem(Properties properties) {
         super(properties);
     }
 
@@ -61,6 +66,23 @@ public class WheelHeightRegulatorItem extends Item {
             player.swing(context.getHand(), true);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context,
+                                List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.trackstweaks.wide_changer_key.summary")
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.trackstweaks.wide_changer_key.right_click")
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("tooltip.trackstweaks.wide_changer_key.right_click_desc")
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.trackstweaks.wide_changer_key.shift_click")
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("tooltip.trackstweaks.wide_changer_key.shift_click_desc")
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.trackstweaks.wide_changer_key.visual")
+                .withStyle(ChatFormatting.DARK_GRAY));
     }
 
     private static int nearestIndex(float scale) {

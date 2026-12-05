@@ -9,8 +9,8 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
  * Create: Tracks+ Tweaks
  *
  * Visual-only tweaks for Create: Tracks+ / Offroad wheel mounts:
- *  - "Roadwheel Height Regulator" item: changes the visual diameter of the
- *    roadwheel installed in an offroad wheel mount (physics untouched).
+ *  - "Wide Changer Key" item: changes the visual diameter of the roadwheel
+ *    installed in an offroad wheel mount (physics untouched).
  *  - Belt stitching: visually bridges gaps between track belt pieces when
  *    track segments are shifted apart (lateral / longitudinal offsets).
  */
@@ -22,11 +22,15 @@ public class TracksTweaks {
     public TracksTweaks(IEventBus modEventBus) {
         TracksTweaksRegistry.ITEMS.register(modEventBus);
         modEventBus.addListener(TracksTweaks::addCreative);
+
+        // Tracks+ loads before us (required AFTER dependency), so its
+        // registrate already exists here.
+        SimTabIntegration.registerIntoSimulatedTab("wide_changer_key");
     }
 
     private static void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(TracksTweaksRegistry.WHEEL_HEIGHT_REGULATOR);
+            event.accept(TracksTweaksRegistry.WIDE_CHANGER_KEY);
         }
     }
 }

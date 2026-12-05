@@ -1,4 +1,10 @@
 {
-  "item.trackstweaks.wheel_height_regulator": "Регулятор высоты катков",
+  "item.trackstweaks.wide_changer_key": "Wide Changer Key",
+  "tooltip.trackstweaks.wide_changer_key.summary": "Меняет визуальный диаметр катков Offroad. Физика и хитбоксы не затрагиваются.",
+  "tooltip.trackstweaks.wide_changer_key.right_click": "ПКМ по стойке катка:",
+  "tooltip.trackstweaks.wide_changer_key.right_click_desc": "Переключает диаметр катка: 75% -> 100% -> 125%.",
+  "tooltip.trackstweaks.wide_changer_key.shift_click": "Shift + ПКМ:",
+  "tooltip.trackstweaks.wide_changer_key.shift_click_desc": "Переключает диаметр в обратном порядке.",
+  "tooltip.trackstweaks.wide_changer_key.visual": "Только визуал — колесо масштабируется, чтобы вписаться в гусеницу.",
   "message.trackstweaks.diameter": "Диаметр катка: %s%%"
 }

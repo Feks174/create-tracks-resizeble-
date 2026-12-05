@@ -1,4 +1,10 @@
 {
-  "item.trackstweaks.wheel_height_regulator": "Roadwheel Height Regulator",
+  "item.trackstweaks.wide_changer_key": "Wide Changer Key",
+  "tooltip.trackstweaks.wide_changer_key.summary": "Changes the visual diameter of Offroad roadwheels. Physics and hitboxes are not affected.",
+  "tooltip.trackstweaks.wide_changer_key.right_click": "Right-click a wheel mount:",
+  "tooltip.trackstweaks.wide_changer_key.right_click_desc": "Cycles the wheel diameter: 75% -> 100% -> 125%.",
+  "tooltip.trackstweaks.wide_changer_key.shift_click": "Shift + Right-click:",
+  "tooltip.trackstweaks.wide_changer_key.shift_click_desc": "Cycles the diameter in reverse order.",
+  "tooltip.trackstweaks.wide_changer_key.visual": "Visual only - the wheel is resized to fit the track belt.",
   "message.trackstweaks.diameter": "Roadwheel diameter: %s%%"
 }

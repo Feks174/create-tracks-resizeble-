@@ -4,7 +4,7 @@ license = "MIT"
 
 [[mods]]
 modId = "trackstweaks"
-version = "1.0.0"
+version = "1.1.0"
 displayName = "Create: Tracks+ Tweaks"
 authors = "Feks174"
 description = '''

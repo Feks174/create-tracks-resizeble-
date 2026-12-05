@@ -60,7 +60,7 @@ public class WheelHeightRegulatorItem extends Item {
                     Math.round(PRESETS[next] * 100.0f)), true);
             player.swing(context.getHand(), true);
         }
-        return InteractionResult.SUCCESS_SERVER;
+        return InteractionResult.SUCCESS;
     }
 
     private static int nearestIndex(float scale) {
